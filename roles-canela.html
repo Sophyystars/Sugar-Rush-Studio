@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Roles de Canela | Sugar Rush Studio</title>
+
+  <link rel="stylesheet" href="../style.css">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<header class="navbar">
+  <div class="logo">
+    <span>🍰 Sugar Rush Studio</span>
+    <p class="sublogo">Desserts & Bakery 💐✨️</p>
+  </div>
+
+  <nav>
+    <a href="../index.html">Inicio</a>
+    <a href="../mas-vendido.html">Lo más vendido ⭐️</a>
+    <a href="../resenas.html">Reseñas 💗</a>
+    <a href="../contacto.html">Contacto 📞</a>
+  </nav>
+</header>
+
+<section class="page-title">
+  <h1>🌷 Roles de Canela</h1>
+  <p>Suavecitos, calientitos y con glaseado 🍯✨️</p>
+</section>
+
+<section class="section">
+  <div class="product-details">
+
+    <h2>✨️ Descripción</h2>
+    <p style="color:#8C7B69; line-height:1.7;">
+      Rolitos suaves con canela y glaseado dulce encima, súper calientitos y deliciosos 😭✨
+    </p>
+
+    <h2 style="margin-top:20px;">🍴 Ingredientes</h2>
+    <ul class="ingredients">
+      <li>Harina</li>
+      <li>Leche 🥛</li>
+      <li>Azúcar 🍯</li>
+      <li>Mantequilla</li>
+      <li>Canela 🌷</li>
+      <li>Levadura</li>
+      <li>Huevo 🥚</li>
+      <li>Vainilla 🍰</li>
+    </ul>
+
+    <div class="options-box">
+      <h3>➕ Extras disponibles 💫</h3>
+
+      <div class="option-item">
+        <label><input type="checkbox" id="extraChocolate"> 🍫 Chocolate (+$20)</label>
+      </div>
+
+      <div class="option-item">
+        <label><input type="checkbox" id="extraNueces"> 🥜 Nueces (+$25)</label>
+      </div>
+
+      <div class="option-item">
+        <label><input type="checkbox" id="extraCaramelo"> 🍯 Caramelo (+$20)</label>
+      </div>
+
+      <div class="option-item">
+        <label><input type="checkbox" id="extraGlaseado"> 🧁 Glaseado extra (+$15)</label>
+      </div>
+
+      <div class="option-item" style="margin-top:12px;">
+        <span>Cantidad 🛍</span>
+        <input type="number" id="cantidad" value="1" min="1"
+          style="width:90px; padding:8px; border-radius:10px; border:2px solid #F8E4DD;">
+      </div>
+
+      <div class="total-box">
+        Total: $<span id="total">70</span> MXN 🪙
+      </div>
+
+      <a id="whatsappBtn" class="btn" target="_blank">📞 Comprar por WhatsApp</a>
+    </div>
+
+  </div>
+</section>
+
+<footer class="footer">
+  <p>🍰 Sugar Rush Studio — Desserts & Bakery 💐✨️</p>
+  <p class="small">💗 Gracias por tu compra 🌸</p>
+</footer>
+
+<script>
+  const precioBase = 70;
+
+  const extraChocolate = document.getElementById("extraChocolate");
+  const extraNueces = document.getElementById("extraNueces");
+  const extraCaramelo = document.getElementById("extraCaramelo");
+  const extraGlaseado = document.getElementById("extraGlaseado");
+
+  const cantidad = document.getElementById("cantidad");
+  const totalSpan = document.getElementById("total");
+  const whatsappBtn = document.getElementById("whatsappBtn");
+
+  function calcularTotal() {
+    let extras = 0;
+
+    if (extraChocolate.checked) extras += 20;
+    if (extraNueces.checked) extras += 25;
+    if (extraCaramelo.checked) extras += 20;
+    if (extraGlaseado.checked) extras += 15;
+
+    let total = (precioBase + extras) * parseInt(cantidad.value);
+    totalSpan.textContent = total;
+
+    let mensaje =
+      "Hola ✨️ quiero pedir: 🌷 Roles de Canela" +
+      "%0A💗 Cantidad: " + cantidad.value +
+      "%0AExtras:" +
+      (extraChocolate.checked ? "%0A- Chocolate (+$20)" : "") +
+      (extraNueces.checked ? "%0A- Nueces (+$25)" : "") +
+      (extraCaramelo.checked ? "%0A- Caramelo (+$20)" : "") +
+      (extraGlaseado.checked ? "%0A- Glaseado extra (+$15)" : "") +
+      "%0A🪙 Total: $" + total + " MXN";
+
+    whatsappBtn.href = "https://wa.me/520000000000?text=" + mensaje;
+  }
+
+  extraChocolate.addEventListener("change", calcularTotal);
+  extraNueces.addEventListener("change", calcularTotal);
+  extraCaramelo.addEventListener("change", calcularTotal);
+  extraGlaseado.addEventListener("change", calcularTotal);
+  cantidad.addEventListener("input", calcularTotal);
+
+  calcularTotal();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Croissant | Sugar Rush Studio</title>
+
+  <link rel="stylesheet" href="../style.css">
+</head>
+
+<body>
+
+<header class="navbar">
+  <div class="logo">
+    <span>🍰 Sugar Rush Studio</span>
+    <p class="sublogo">Desserts & Bakery 💐✨️</p>
+  </div>
+
+  <nav>
+    <a href="../index.html">Inicio</a>
+    <a href="../mas-vendido.html">Lo más vendido ⭐️</a>
+    <a href="../resenas.html">Reseñas 💗</a>
+    <a href="../contacto.html">Contacto 📞</a>
+  </nav>
+</header>
+
+<section class="page-title">
+  <h1>🥐 Croissant</h1>
+  <p>Hojaldrado, crujiente y estilo francés ☕✨️</p>
+</section>
+
+<section class="section">
+  <div class="product-details">
+
+    <h2>✨️ Descripción</h2>
+    <p style="color:#8C7B69; line-height:1.7;">
+      Croissant crujiente y hojaldrado, estilo francés,
+      perfecto para acompañar café ☕🥐✨
+    </p>
+
+    <h2 style="margin-top:20px;">🍴 Ingredientes</h2>
+    <ul class="ingredients">
+      <li>Harina</li>
+      <li>Mantequilla</li>
+      <li>Leche 🥛</li>
+      <li>Azúcar 🍯</li>
+      <li>Levadura</li>
+      <li>Sal</li>
+    </ul>
+
+    <div class="options-box">
+      <h3>➕ Extras disponibles 💫</h3>
+
+      <div class="option-item">
+        <label><input type="checkbox" id="extraChocolate"> 🍫 Relleno de chocolate (+$25)</label>
+      </div>
+
+      <div class="option-item">
+        <label><input type="checkbox" id="extraQueso"> 🧀 Queso crema (+$25)</label>
+      </div>
+
+      <div class="option-item">
+        <label><input type="checkbox" id="extraMermelada"> 🍓 Mermelada (+$20)</label>
+      </div>
+
+      <div class="option-item" style="margin-top:12px;">
+        <span>Cantidad 🛍</span>
+        <input type="number" id="cantidad" value="1" min="1"
+          style="width:90px; padding:8px; border-radius:10px; border:2px solid #F8E4DD;">
+      </div>
+
+      <div class="total-box">
+        Total: $<span id="total">50</span> MXN 🪙
+      </div>
+
+      <a id="whatsappBtn" class="btn" target="_blank">📞 Comprar por WhatsApp</a>
+    </div>
+
+  </div>
+</section>
+
+<footer class="footer">
+  <p>🍰 Sugar Rush Studio — Desserts & Bakery 💐✨️</p>
+</footer>
+
+<script>
+  const precioBase = 50;
+
+  const extraChocolate = document.getElementById("extraChocolate");
+  const extraQueso = document.getElementById("extraQueso");
+  const extraMermelada = document.getElementById("extraMermelada");
+
+  const cantidad = document.getElementById("cantidad");
+  const totalSpan = document.getElementById("total");
+  const whatsappBtn = document.getElementById("whatsappBtn");
+
+  function calcularTotal() {
+    let extras = 0;
+
+    if (extraChocolate.checked) extras += 25;
+    if (extraQueso.checked) extras += 25;
+    if (extraMermelada.checked) extras += 20;
+
+    let total = (precioBase + extras) * parseInt(cantidad.value);
+    totalSpan.textContent = total;
+
+    let mensaje =
+      "Hola ✨️ quiero pedir: 🥐 Croissant" +
+      "%0A💗 Cantidad: " + cantidad.value +
+      "%0AExtras:" +
+      (extraChocolate.checked ? "%0A- Relleno de chocolate (+$25)" : "") +
+      (extraQueso.checked ? "%0A- Queso crema (+$25)" : "") +
+      (extraMermelada.checked ? "%0A- Mermelada (+$20)" : "") +
+      "%0A🪙 Total: $" + total + " MXN";
+
+    whatsappBtn.href = "https://wa.me/520000000000?text=" + mensaje;
+  }
+
+  extraChocolate.addEventListener("change", calcularTotal);
+  extraQueso.addEventListener("change", calcularTotal);
+  extraMermelada.addEventListener("change", calcularTotal);
+  cantidad.addEventListener("input", calcularTotal);
+
+  calcularTotal();
+</script>
+
+</body>
+</html>

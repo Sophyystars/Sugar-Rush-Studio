@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cupcakes | Sugar Rush Studio</title>
+
+  <link rel="stylesheet" href="../style.css">
+</head>
+
+<body>
+
+<header class="navbar">
+  <div class="logo">
+    <span>🍰 Sugar Rush Studio</span>
+    <p class="sublogo">Desserts & Bakery 💐✨️</p>
+  </div>
+
+  <nav>
+    <a href="../index.html">Inicio</a>
+    <a href="../mas-vendido.html">Lo más vendido ⭐️</a>
+    <a href="../resenas.html">Reseñas 💗</a>
+    <a href="../contacto.html">Contacto 📞</a>
+  </nav>
+</header>
+
+<section class="page-title">
+  <h1>🧁 Cupcakes</h1>
+  <p>Perfectos para regalar o festejar 🎉💗</p>
+</section>
+
+<section class="section">
+  <div class="product-details">
+
+    <h2>✨️ Descripción</h2>
+    <p style="color:#8C7B69; line-height:1.7;">
+      Cupcakes esponjositos con betún cremoso, perfectos para regalar o festejar 🧁🎀
+    </p>
+
+    <h2 style="margin-top:20px;">🍴 Ingredientes</h2>
+    <ul class="ingredients">
+      <li>Harina</li>
+      <li>Huevos 🥚</li>
+      <li>Leche 🥛</li>
+      <li>Azúcar 🍯</li>
+      <li>Vainilla 🍰</li>
+      <li>Mantequilla</li>
+      <li>Betún (crema) 🧁</li>
+    </ul>
+
+    <div class="options-box">
+      <h3>➕ Extras disponibles 💫</h3>
+
+      <div class="option-item">
+        <label><input type="checkbox" id="extraChispas"> 🌈 Chispas de colores (+$10)</label>
+      </div>
+
+      <div class="option-item">
+        <label><input type="checkbox" id="extraChoco"> 🍫 Relleno chocolate (+$20)</label>
+      </div>
+
+      <div class="option-item">
+        <label><input type="checkbox" id="extraFresa"> 🍓 Relleno fresa (+$20)</label>
+      </div>
+
+      <div class="option-item">
+        <label><input type="checkbox" id="extraDecoracion"> 🎀 Decoración especial (+$25)</label>
+      </div>
+
+      <div class="option-item" style="margin-top:12px;">
+        <span>Cantidad 🛍</span>
+        <input type="number" id="cantidad" value="1" min="1"
+          style="width:90px; padding:8px; border-radius:10px; border:2px solid #F8E4DD;">
+      </div>
+
+      <div class="total-box">
+        Total: $<span id="total">45</span> MXN 🪙
+      </div>
+
+      <a id="whatsappBtn" class="btn" target="_blank">📞 Comprar por WhatsApp</a>
+    </div>
+
+  </div>
+</section>
+
+<footer class="footer">
+  <p>🍰 Sugar Rush Studio — Desserts & Bakery 💐✨️</p>
+</footer>
+
+<script>
+  const precioBase = 45;
+
+  const extraChispas = document.getElementById("extraChispas");
+  const extraChoco = document.getElementById("extraChoco");
+  const extraFresa = document.getElementById("extraFresa");
+  const extraDecoracion = document.getElementById("extraDecoracion");
+
+  const cantidad = document.getElementById("cantidad");
+  const totalSpan = document.getElementById("total");
+  const whatsappBtn = document.getElementById("whatsappBtn");
+
+  function calcularTotal() {
+    let extras = 0;
+
+    if (extraChispas.checked) extras += 10;
+    if (extraChoco.checked) extras += 20;
+    if (extraFresa.checked) extras += 20;
+    if (extraDecoracion.checked) extras += 25;
+
+    let total = (precioBase + extras) * parseInt(cantidad.value);
+    totalSpan.textContent = total;
+
+    let mensaje =
+      "Hola ✨️ quiero pedir: 🧁 Cupcakes" +
+      "%0A💗 Cantidad: " + cantidad.value +
+      "%0AExtras:" +
+      (extraChispas.checked ? "%0A- Chispas de colores (+$10)" : "") +
+      (extraChoco.checked ? "%0A- Relleno chocolate (+$20)" : "") +
+      (extraFresa.checked ? "%0A- Relleno fresa (+$20)" : "") +
+      (extraDecoracion.checked ? "%0A- Decoración especial (+$25)" : "") +
+      "%0A🪙 Total: $" + total + " MXN";
+
+    whatsappBtn.href = "https://wa.me/520000000000?text=" + mensaje;
+  }
+
+  extraChispas.addEventListener("change", calcularTotal);
+  extraChoco.addEventListener("change", calcularTotal);
+  extraFresa.addEventListener("change", calcularTotal);
+  extraDecoracion.addEventListener("change", calcularTotal);
+  cantidad.addEventListener("input", calcularTotal);
+
+  calcularTotal();
+</script>
+
+</body>
+</html>

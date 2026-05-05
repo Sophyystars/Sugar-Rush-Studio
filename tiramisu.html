@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tiramisú | Sugar Rush Studio</title>
+
+  <link rel="stylesheet" href="../style.css">
+</head>
+
+<body>
+
+<header class="navbar">
+  <div class="logo">
+    <span>🍰 Sugar Rush Studio</span>
+    <p class="sublogo">Desserts & Bakery 💐✨️</p>
+  </div>
+
+  <nav>
+    <a href="../index.html">Inicio</a>
+    <a href="../mas-vendido.html">Lo más vendido ⭐️</a>
+    <a href="../resenas.html">Reseñas 💗</a>
+    <a href="../contacto.html">Contacto 📞</a>
+  </nav>
+</header>
+
+<section class="page-title">
+  <h1>☕️ Tiramisú</h1>
+  <p>Elegante, cremoso y con cafecito ✨️💗</p>
+</section>
+
+<section class="section">
+  <div class="product-details">
+
+    <h2>✨️ Descripción</h2>
+    <p style="color:#8C7B69; line-height:1.7;">
+      Postre elegante con café, cocoa y crema suave…
+      literal sabe a cielo 😭☕🍫
+    </p>
+
+    <h2 style="margin-top:20px;">🍴 Ingredientes</h2>
+    <ul class="ingredients">
+      <li>Queso mascarpone (o queso crema) 🧀</li>
+      <li>Café ☕</li>
+      <li>Cocoa 🍫</li>
+      <li>Azúcar 🍯</li>
+      <li>Huevos 🥚</li>
+      <li>Galletas soletas 🍪</li>
+      <li>Crema 🥛</li>
+    </ul>
+
+    <div class="options-box">
+      <h3>➕ Extras disponibles 💫</h3>
+
+      <div class="option-item">
+        <label><input type="checkbox" id="extraCocoa"> 🍫 Extra cocoa (+$15)</label>
+      </div>
+
+      <div class="option-item">
+        <label><input type="checkbox" id="extraFresas"> 🍓 Fresas (+$30)</label>
+      </div>
+
+      <div class="option-item">
+        <label><input type="checkbox" id="extraChocoRallado"> 🍫 Chocolate rallado (+$20)</label>
+      </div>
+
+      <div class="option-item" style="margin-top:12px;">
+        <span>Cantidad 🛍</span>
+        <input type="number" id="cantidad" value="1" min="1"
+          style="width:90px; padding:8px; border-radius:10px; border:2px solid #F8E4DD;">
+      </div>
+
+      <div class="total-box">
+        Total: $<span id="total">120</span> MXN 🪙
+      </div>
+
+      <a id="whatsappBtn" class="btn" target="_blank">📞 Comprar por WhatsApp</a>
+    </div>
+
+  </div>
+</section>
+
+<footer class="footer">
+  <p>🍰 Sugar Rush Studio — Desserts & Bakery 💐✨️</p>
+</footer>
+
+<script>
+  const precioBase = 120;
+
+  const extraCocoa = document.getElementById("extraCocoa");
+  const extraFresas = document.getElementById("extraFresas");
+  const extraChocoRallado = document.getElementById("extraChocoRallado");
+
+  const cantidad = document.getElementById("cantidad");
+  const totalSpan = document.getElementById("total");
+  const whatsappBtn = document.getElementById("whatsappBtn");
+
+  function calcularTotal() {
+    let extras = 0;
+
+    if (extraCocoa.checked) extras += 15;
+    if (extraFresas.checked) extras += 30;
+    if (extraChocoRallado.checked) extras += 20;
+
+    let total = (precioBase + extras) * parseInt(cantidad.value);
+    totalSpan.textContent = total;
+
+    let mensaje =
+      "Hola ✨️ quiero pedir: ☕️ Tiramisú" +
+      "%0A💗 Cantidad: " + cantidad.value +
+      "%0AExtras:" +
+      (extraCocoa.checked ? "%0A- Extra cocoa (+$15)" : "") +
+      (extraFresas.checked ? "%0A- Fresas (+$30)" : "") +
+      (extraChocoRallado.checked ? "%0A- Chocolate rallado (+$20)" : "") +
+      "%0A🪙 Total: $" + total + " MXN";
+
+    whatsappBtn.href = "https://wa.me/520000000000?text=" + mensaje;
+  }
+
+  extraCocoa.addEventListener("change", calcularTotal);
+  extraFresas.addEventListener("change", calcularTotal);
+  extraChocoRallado.addEventListener("change", calcularTotal);
+  cantidad.addEventListener("input", calcularTotal);
+
+  calcularTotal();
+</script>
+
+</body>
+</html>

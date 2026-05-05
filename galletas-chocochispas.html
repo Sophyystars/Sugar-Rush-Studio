@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Galletas con Chocochispas | Sugar Rush Studio</title>
+
+  <link rel="stylesheet" href="../style.css">
+</head>
+
+<body>
+
+<header class="navbar">
+  <div class="logo">
+    <span>🍰 Sugar Rush Studio</span>
+    <p class="sublogo">Desserts & Bakery 💐✨️</p>
+  </div>
+
+  <nav>
+    <a href="../index.html">Inicio</a>
+    <a href="../mas-vendido.html">Lo más vendido ⭐️</a>
+    <a href="../resenas.html">Reseñas 💗</a>
+    <a href="../contacto.html">Contacto 📞</a>
+  </nav>
+</header>
+
+<section class="page-title">
+  <h1>🍪 Galletas con Chocochispas</h1>
+  <p>Crujientes por fuera y suaves por dentro 🍫✨️</p>
+</section>
+
+<section class="section">
+  <div class="product-details">
+
+    <h2>✨️ Descripción</h2>
+    <p style="color:#8C7B69; line-height:1.7;">
+      Galletitas crujientes por fuera y suaves por dentro con muchas chispas de chocolate 😍🍪
+    </p>
+
+    <h2 style="margin-top:20px;">🍴 Ingredientes</h2>
+    <ul class="ingredients">
+      <li>Harina</li>
+      <li>Azúcar 🍯</li>
+      <li>Mantequilla</li>
+      <li>Huevo 🥚</li>
+      <li>Vainilla 🍰</li>
+      <li>Chocochispas 🍫</li>
+      <li>Polvo para hornear</li>
+    </ul>
+
+    <div class="options-box">
+      <h3>➕ Extras disponibles 💫</h3>
+
+      <div class="option-item">
+        <label><input type="checkbox" id="extraChispas"> 🍫 Extra chispas (+$15)</label>
+      </div>
+
+      <div class="option-item">
+        <label><input type="checkbox" id="extraNueces"> 🥜 Nueces (+$20)</label>
+      </div>
+
+      <div class="option-item">
+        <label><input type="checkbox" id="extraMiel"> 🍯 Miel (+$15)</label>
+      </div>
+
+      <div class="option-item" style="margin-top:12px;">
+        <span>Cantidad 🛍</span>
+        <input type="number" id="cantidad" value="1" min="1"
+          style="width:90px; padding:8px; border-radius:10px; border:2px solid #F8E4DD;">
+      </div>
+
+      <div class="total-box">
+        Total: $<span id="total">40</span> MXN 🪙
+      </div>
+
+      <a id="whatsappBtn" class="btn" target="_blank">📞 Comprar por WhatsApp</a>
+    </div>
+
+  </div>
+</section>
+
+<footer class="footer">
+  <p>🍰 Sugar Rush Studio — Desserts & Bakery 💐✨️</p>
+</footer>
+
+<script>
+  const precioBase = 40;
+
+  const extraChispas = document.getElementById("extraChispas");
+  const extraNueces = document.getElementById("extraNueces");
+  const extraMiel = document.getElementById("extraMiel");
+
+  const cantidad = document.getElementById("cantidad");
+  const totalSpan = document.getElementById("total");
+  const whatsappBtn = document.getElementById("whatsappBtn");
+
+  function calcularTotal() {
+    let extras = 0;
+
+    if (extraChispas.checked) extras += 15;
+    if (extraNueces.checked) extras += 20;
+    if (extraMiel.checked) extras += 15;
+
+    let total = (precioBase + extras) * parseInt(cantidad.value);
+    totalSpan.textContent = total;
+
+    let mensaje =
+      "Hola ✨️ quiero pedir: 🍪 Galletas con Chocochispas" +
+      "%0A💗 Cantidad: " + cantidad.value +
+      "%0AExtras:" +
+      (extraChispas.checked ? "%0A- Extra chispas (+$15)" : "") +
+      (extraNueces.checked ? "%0A- Nueces (+$20)" : "") +
+      (extraMiel.checked ? "%0A- Miel (+$15)" : "") +
+      "%0A🪙 Total: $" + total + " MXN";
+
+    whatsappBtn.href = "https://wa.me/520000000000?text=" + mensaje;
+  }
+
+  extraChispas.addEventListener("change", calcularTotal);
+  extraNueces.addEventListener("change", calcularTotal);
+  extraMiel.addEventListener("change", calcularTotal);
+  cantidad.addEventListener("input", calcularTotal);
+
+  calcularTotal();
+</script>
+
+</body>
+</html>
